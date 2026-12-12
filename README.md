@@ -79,7 +79,30 @@ So far I have only done a smoke test to prove the pipeline works:
 2 epochs on a 3,200-image subset on CPU. Gender accuracy went from
 62.7% to 73.1% on validation and age MAE from 15.1 to 13.7 years.
 That is not a final result, it just shows the model is learning
-both tasks. Full training is the next step.
+both tasks.
+
+## Step 2 — full training notebook for Colab
+
+`Age_Gender_Multitask_CNN_Assignment.ipynb` is the complete notebook,
+written in the same style as my CVPR assignment notebook: dataset,
+data preparation, model, training, curves, test results with a
+confusion matrix and age scatter plot, example predictions, worst
+age mistakes, feature maps, and result analysis. It trains for 30
+epochs on a 70/15/15 train/validation/test split and saves the
+trained weights to `age_gender_cnn.pth` at the end.
+
+The notebook is self-contained. It downloads UTKFace by itself if
+the data folder is missing, so it can be opened in Google Colab and
+run top to bottom. In Colab, first go to **Runtime → Change
+runtime type** and select **GPU** so training is fast, then
+**Runtime → Run all**. The code picks the GPU automatically when
+one is available.
+
+I have verified every cell runs (a 1-epoch run on a 3,200-image
+subset on CPU, including the dataset download cell), but the full
+30-epoch run happens on Colab's GPU, so the real test numbers will
+be filled in from that run. I am not writing result numbers here
+until that run is done.
 
 ## How to run
 
@@ -106,9 +129,9 @@ python train.py                            # full training, 30 epochs
 
 ## TODO
 
-- [ ] Full training run and real results (gender accuracy, age MAE)
-- [ ] Loss and accuracy curves, like the assignment notebook
-- [ ] Example predictions and worst age mistakes
+- [x] Full training notebook with curves, example predictions,
+  and worst age mistakes (Step 2)
+- [ ] Run it on Colab GPU and fill in the real test results
 - [ ] Small demo app: upload a face photo, see predicted age and gender
 
 ## What I learned
