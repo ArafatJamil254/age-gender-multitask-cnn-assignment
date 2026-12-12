@@ -98,11 +98,16 @@ runtime type** and select **GPU** so training is fast, then
 **Runtime → Run all**. The code picks the GPU automatically when
 one is available.
 
-I have verified every cell runs (a 1-epoch run on a 3,200-image
-subset on CPU, including the dataset download cell), but the full
-30-epoch run happens on Colab's GPU, so the real test numbers will
-be filled in from that run. I am not writing result numbers here
-until that run is done.
+I ran the full notebook on Colab's T4 GPU (30 epochs, about
+15 minutes). Test results on 3,557 held-out images:
+
+- Gender accuracy: 90.36%
+- Age MAE: 10.02 years (RMSE 12.94 years)
+- Test loss: 0.2432
+
+Gender is learned well for such a small CNN. Age is much harder —
+being off by about 10 years on average is rough, which is expected
+from a small from-scratch model on 64x64 images with no pretraining.
 
 ## How to run
 
@@ -131,7 +136,7 @@ python train.py                            # full training, 30 epochs
 
 - [x] Full training notebook with curves, example predictions,
   and worst age mistakes (Step 2)
-- [ ] Run it on Colab GPU and fill in the real test results
+- [x] Run it on Colab GPU and fill in the real test results
 - [ ] Small demo app: upload a face photo, see predicted age and gender
 
 ## What I learned
