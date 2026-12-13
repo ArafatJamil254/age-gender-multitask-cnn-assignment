@@ -9,6 +9,10 @@ where the same model classified mango leaf diseases. I wanted to see
 if the same simple structure could do two tasks at once instead of
 one.
 
+The web app version of this project is here: [age-gender-predictor](https://github.com/ArafatJamil254/age-gender-predictor)
+
+**Live demo:** https://age-gender-predictor-arafat.streamlit.app/
+
 ## The idea, in simple words
 
 In the assignment, the model was:
